@@ -108,6 +108,15 @@ mod tests {
     }
 
     #[test]
+    fn accepts_bare_address() {
+        let expected = "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed";
+        assert_eq!(
+            checksum("5aaeb6053f3e94c9b9a09f33669435e7ef1beaed").unwrap(),
+            expected
+        );
+    }
+
+    #[test]
     fn rejects_bad_lengths_and_characters() {
         assert_eq!(checksum("0x1234"), Err(AddressError::InvalidLength(4)));
         assert_eq!(checksum("0xzz"), Err(AddressError::InvalidLength(2)));
